@@ -205,7 +205,7 @@ body.controls-at-bottom #pills{top:calc(100vh - 50px - env(safe-area-inset-botto
   <h-d t="Will you join us?" u="کیا آپ ہمارے ساتھ ہوں گے؟" dark></h-d>
   <div class="reveal mx-auto mt-9 max-w-[320px] text-center" data-d="100">
     <p class="text-[16px] font-light leading-[1.85] text-[#cfd0c6]">Please let us know if you can join us for the Nikkah.</p>
-    <a href="https://wa.me/923009876543?text=Assalamu%20alaikum.%20I%27d%20like%20to%20RSVP%20for%20Muhammad%20Sunnan%20and%20Noor%20Fatima%27s%20Nikkah.%0A%0AName%3A%20%0AAttendance%3A%20" target="_blank" rel="noopener noreferrer" class="caps mt-7 inline-block rounded-full border border-[rgba(237,232,220,.45)] px-6 py-3 text-[10px] text-[var(--cream)] transition-colors hover:bg-[var(--cream)] hover:text-[#171a19]" style="letter-spacing:.22em">RSVP by phone</a>
+    <a href="https://wa.me/923337869530?text=Assalamu%20alaikum.%20I%27d%20like%20to%20RSVP%20for%20Muhammad%20Sunnan%20and%20Noor%20Fatima%27s%20Nikkah.%0A%0AName%3A%20%0AAttendance%3A%20" target="_blank" rel="noopener noreferrer" class="caps mt-7 inline-block rounded-full border border-[rgba(237,232,220,.45)] px-6 py-3 text-[10px] text-[var(--cream)] transition-colors hover:bg-[var(--cream)] hover:text-[#171a19]" style="letter-spacing:.22em">RSVP by phone</a>
   </div>
 </section>
 
@@ -314,7 +314,7 @@ function startPetals(){
 }
 
 /* hold to reveal */
-const holdDuration=2000;
+const holdDuration=1500;
 let p=0,holding=false,revealed=false,raf=0,holdStartedAt=0;
 for(let i=0;i<70;i++){const s=document.createElement("span");s.className="star";const z=(i%3)*.7+1;s.style.cssText=`left:${(i*37.7+11)%100}%;top:${(i*23.3+5)%55}%;width:${z}px;height:${z}px;animation-delay:${(i%7)*.45}s`;$("sky").appendChild(s);}
 const rings=[0,1,2,3].map(i=>{const s=document.createElement("span");s.className="ripple-ring";s.style.animationDelay=i*1.05+"s";$("ripples").insertBefore(s,$("dot"));return s;});
@@ -521,7 +521,7 @@ window.addEventListener("resize",updateMomentDots);
 updateMomentDots();
 
 /* blessings */
-const blessingWhatsAppNumber="923009876543",bn=$("bn"),bt=$("bt"),send=$("send");send.style.letterSpacing=".3em";
+const blessingWhatsAppNumber="923337869530",bn=$("bn"),bt=$("bt"),send=$("send");send.style.letterSpacing=".3em";
 const sync=()=>send.disabled=!bn.value.trim()||!bt.value.trim();bn.oninput=bt.oninput=sync;
 $("form").onsubmit=e=>{
   e.preventDefault();sync();if(send.disabled)return;
