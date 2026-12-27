@@ -205,7 +205,7 @@ body.controls-at-bottom #pills{top:calc(100vh - 50px - env(safe-area-inset-botto
   <h-d t="Will you join us?" u="کیا آپ ہمارے ساتھ ہوں گے؟" dark></h-d>
   <div class="reveal mx-auto mt-9 max-w-[320px] text-center" data-d="100">
     <p class="text-[16px] font-light leading-[1.85] text-[#cfd0c6]">Please let us know if you can join us for the Nikkah.</p>
-    <a href="tel:+923009876543" class="caps mt-7 inline-block rounded-full border border-[rgba(237,232,220,.45)] px-6 py-3 text-[10px] text-[var(--cream)] transition-colors hover:bg-[var(--cream)] hover:text-[#171a19]" style="letter-spacing:.22em">RSVP by phone</a>
+    <a href="https://wa.me/923009876543?text=Assalamu%20alaikum.%20I%27d%20like%20to%20RSVP%20for%20Muhammad%20Sunnan%20and%20Noor%20Fatima%27s%20Nikkah.%0A%0AName%3A%20%0AAttendance%3A%20" target="_blank" rel="noopener noreferrer" class="caps mt-7 inline-block rounded-full border border-[rgba(237,232,220,.45)] px-6 py-3 text-[10px] text-[var(--cream)] transition-colors hover:bg-[var(--cream)] hover:text-[#171a19]" style="letter-spacing:.22em">RSVP by phone</a>
   </div>
 </section>
 
@@ -314,7 +314,8 @@ function startPetals(){
 }
 
 /* hold to reveal */
-let p=0,holding=false,revealed=false,raf=0;
+const holdDuration=2000;
+let p=0,holding=false,revealed=false,raf=0,holdStartedAt=0;
 for(let i=0;i<70;i++){const s=document.createElement("span");s.className="star";const z=(i%3)*.7+1;s.style.cssText=`left:${(i*37.7+11)%100}%;top:${(i*23.3+5)%55}%;width:${z}px;height:${z}px;animation-delay:${(i%7)*.45}s`;$("sky").appendChild(s);}
 const rings=[0,1,2,3].map(i=>{const s=document.createElement("span");s.className="ripple-ring";s.style.animationDelay=i*1.05+"s";$("ripples").insertBefore(s,$("dot"));return s;});
 function paint(){
@@ -358,8 +359,8 @@ function open(){
   $("names").style.opacity=1;$("names").style.transform="none";
   startMusic();revealControls();startPetals();
 }
-function tick(){if(!holding)return;p=Math.min(1,p+1/168);paint();if(p>=1){holding=false;open();return;}raf=requestAnimationFrame(tick);}
-function start(){if(revealed||holding)return;holding=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);}
+function tick(now){if(!holding)return;p=Math.min(1,(now-holdStartedAt)/holdDuration);paint();if(p>=1){holding=false;open();return;}raf=requestAnimationFrame(tick);}
+function start(){if(revealed||holding)return;holding=true;holdStartedAt=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);}
 function end(){if(revealed)return;holding=false;cancelAnimationFrame(raf);const decay=()=>{if(holding||p<=0)return;p=Math.max(0,p-1/54);paint();if(p>0)raf=requestAnimationFrame(decay);};raf=requestAnimationFrame(decay);}
 const hero=$("hero");hero.onpointerdown=start;hero.onpointerup=hero.onpointerleave=hero.onpointercancel=hero.onkeyup=end;
 hero.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();start();}};hero.oncontextmenu=e=>e.preventDefault();
@@ -519,17 +520,17 @@ momentsTrack.addEventListener("scroll",updateMomentDots,{passive:true});
 window.addEventListener("resize",updateMomentDots);
 updateMomentDots();
 
-/* blessings (same API as the original) */
-async function api(action,args){const res=await fetch("actions",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action,args})});const j=await res.json().catch(()=>({}));if(!res.ok||j.error)throw new Error(j.error||"Something went wrong. Please try again.");return j.data;}
-function card(name,text,delay,top){const d=document.createElement("div");d.className="reveal";d.dataset.d=delay;
-d.innerHTML=`<article class="rounded-[18px] border border-[var(--line-dark)] bg-white/[.025] px-6 py-5"><h3 class="serif text-[20px] font-medium italic text-[var(--cream)] [overflow-wrap:anywhere]"></h3><p class="mt-1.5 text-[14.5px] font-light leading-[1.75] text-[#bfc1b6] [overflow-wrap:anywhere]"></p></article>`;
-d.querySelector("h3").textContent=name;d.querySelector("p").textContent=text;top?$("list").prepend(d):$("list").append(d);observe(d);}
-api("records.list",{collection:"blessings"}).then(data=>(data?.records||[]).filter(r=>r.value?.name&&r.value?.text).reverse().forEach((r,i)=>card(r.value.name,r.value.text,Math.min(i,3)*90))).catch(()=>{});
-let sending=false;const bn=$("bn"),bt=$("bt"),send=$("send");send.style.letterSpacing=".3em";
-const sync=()=>send.disabled=sending||!bn.value.trim()||!bt.value.trim();bn.oninput=bt.oninput=sync;
-$("form").onsubmit=async e=>{e.preventDefault();sync();if(send.disabled)return;const name=bn.value.trim(),text=bt.value.trim();sending=true;sync();send.textContent="Leaving…";$("err").classList.add("hidden");
-try{await api("records.create",{collection:"blessings",value:{name,text}});card(name,text,0,true);bn.value=bt.value="";}catch{$("err").classList.remove("hidden");}
-sending=false;send.textContent="Leave a blessing";sync();};
+/* blessings */
+const blessingWhatsAppNumber="923009876543",bn=$("bn"),bt=$("bt"),send=$("send");send.style.letterSpacing=".3em";
+const sync=()=>send.disabled=!bn.value.trim()||!bt.value.trim();bn.oninput=bt.oninput=sync;
+$("form").onsubmit=e=>{
+  e.preventDefault();sync();if(send.disabled)return;
+  const message=`Blessing for Muhammad Sunnan & Noor Fatima\n\nFrom: ${bn.value.trim()}\n\n${bt.value.trim()}`;
+  const whatsappUrl=`https://wa.me/${blessingWhatsAppNumber}?text=${encodeURIComponent(message)}`;
+  const whatsappWindow=window.open(whatsappUrl,"_blank");
+  if(whatsappWindow)whatsappWindow.opener=null;
+  else window.location.assign(whatsappUrl);
+};
 </script>
 </body>
 </html>
